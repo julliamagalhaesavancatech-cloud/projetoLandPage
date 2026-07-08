@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asta Tecnologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita barras de rolagem durante a animação */
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #1e293b;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80vh;
+            padding: 0 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+
+        /* Configuração do Título e Letras */
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            letter-spacing: -1px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Cada letra individual */
+        .hero h1 span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateX(100vw); /* Começa fora da tela à direita */
+            animation: waveAnimation 5s ease-in-out infinite;
+            white-space: pre; /* Mantém o espaço em branco entre as palavras */
+        }
+
+        /* Animação completa */
+        @keyframes waveAnimation {
+            0% {
+                opacity: 0;
+                transform: translateX(100vw) translateY(0);
+            }
+            8% {
+                opacity: 1;
+                transform: translateX(-10px) translateY(-20px); /* Sobe um pouco (onda) */
+            }
+            12% {
+                transform: translateX(0) translateY(5px); /* Leve balanço */
+            }
+            15%, 80% {
+                opacity: 1;
+                transform: translateX(0) translateY(0); /* Fixado no centro */
+            }
+            90% {
+                opacity: 0.5;
+                transform: translateX(50vw) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100vw) translateY(0); /* Sai pela direita */
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #94a3b8;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        /* ======================================================== */
+        /* Estilos da Seção do Slider */
+        /* ======================================================== */
+        .slider-container {
+            width: 80%;
+            max-width: 800px;
+            height: 400px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid #334155;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ======================================================== */
+        /* Estilos da Nova Seção de Cards de Imagem */
+        /* ======================================================== */
+        .image-cards {
+            padding: 60px 5%;
+            background-color: #0f172a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .image-card-item {
+            background-color: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Contêiner da imagem para controlar o zoom interno */
+        .card-image-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Transição suave para o efeito de zoom */
+            transition: transform 0.5s ease;
+        }
+
+        /* Efeito de Zoom na Imagem ao passar o mouse no card */
+        .image-card-item:hover .card-image-wrapper img {
+            transform: scale(1.15); /* Aumenta a imagem em 15% */
+        }
+
+        .image-card-item:hover {
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2); /* Sombra colorida no hover */
+        }
+
+        .card-text-content {
+            padding: 20px;
+        }
+
+        .card-text-content h4 {
+            color: #38bdf8;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-text-content p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background-color: #0f172a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* ======================================================== */
+        /* Estilos do Modal de Promoção */
+        /* ======================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #1e1b4b 100%);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #f43f5e;
+        }
+
+        .modal-tag {
+            background-color: #f43f5e;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-content h2 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .modal-highlight {
+            color: #38bdf8;
+        }
+
+        .modal-discount {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #38bdf8;
+            margin: 15px 0;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .modal-content p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #1e293b;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* Container de Redes Sociais */
+        .social-media {
+            margin-bottom: 15px;
+        }
+
+        .social-media a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin: 0 12px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        /* Efeito Hover (Zoom Ampliado e Mudança de Cor) */
+        .social-media a:hover {
+            transform: scale(1.3);
+        }
+
+        .social-media a.fb:hover { color: #1877f2; }
+        .social-media a.in:hover { color: #e1306c; }
+        .social-media a.ln:hover { color: #0077b5; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .slider-container {
+                height: 250px;
+                width: 90%;
+            }
+            .modal-content h2 {
+                font-size: 1.8rem;
+            }
+            .modal-discount {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Asta</div>
+        <nav>
+            <a href="#solucoes">Soluções</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 id="animated-title">Jullia flowers</h1>
+            <p>, inteligência e soluções digitais sob medida para transformar o futuro do seu negócio.</p>
+            <a href="#contato" class="btn">Conheça Nossas Soluções</a>
+        </section>
+
+        <section class="slider-container" id="image-slider">
+            <div class="slider-wrapper">
+                <div class="slide active">
+                    <img src="./img/imagem_1.jpg" alt="flor 1">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_2.jpg" alt="flor 2">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_3.jpeg" alt="flor 3">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_4.jpg" alt="flor 4">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_5.jpg" alt="flor 5">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_6.jpg" alt="flor 6">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_7.avif" alt="flor 7">
+                </div>
+                <div class="slide">
+                    <img src="./img/imagem_8.webp" alt="flor 8">
+                </div>
+            </div>
+        </section>
+
+        <section class="image-cards">
+            <div class="image-card-item">
+                <div class="card-image-wrapper">
+                    <img src="./img/imagem_1.jpg" alt="Servidores Modernos">
+                </div>
+                <div class="card-text-content">
+                    <h4>Infraestrutura Ágil</h4>
+                    <p>Sistemas robustos e escaláveis para suportar o crescimento da sua empresa.</p>
+                </div>
+            </div>
+            <div class="image-card-item">
+                <div class="card-image-wrapper">
+                    <img src="./img/imagem_2.jpg" alt="Análise de Dados">
+                </div>
+                <div class="card-text-content">
+                    <h4>Analytics Avançado</h4>
+                    <p>Transforme dados brutos em inteligência de negócios para decisões estratégicas.</p>
+                </div>
+            </div>
+            <div class="image-card-item">
+                <div class="card-image-wrapper">
+                    <img src="./img/imagem_3.jpeg" alt="Segurança Digital">
+                </div>
+                <div class="card-text-content">
+                    <h4>Cibersegurança</h4>
+                    <p>Proteção multicamadas contra ameaças digitais em constante evolução.</p>
+                </div>
+            </div>
+            <div class="image-card-item">
+                <div class="card-image-wrapper">
+                    <img src="./img/imagem_4.jpg" alt="Inovação em Nuvem">
+                </div>
+                <div class="card-text-content">
+                    <h4>Soluções em Nuvem</h4>
+                    <p>Migração e gerenciamento eficiente para maior flexibilidade e redução de custos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes" class="features">
+            <div class="card">
+                <h3>Desenvolvimento Web</h3>
+                <p>Criação de plataformas modernas, seguras e totalmente otimizadas para a melhor experiência do usuário.</p>
+            </div>
+            <div class="card">
+                <h3>Cloud Computing</h3>
+                <p>Infraestrutura em nuvem escalável para garantir que seu negócio nunca pare de crescer.</p>
+            </div>
+            <div class="card">
+                <h3>Inteligência Artificial</h3>
+                <p>Implementação de modelos inteligentes para automatizar processos e analisar dados com precisão.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="promo-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="close-modal">&times;</span>
+            <div class="modal-tag">Oferta Exclusiva</div>
+            <h2>Tecnologia <span class="modal-highlight">Astão T.I</span></h2>
+            <div class="modal-discount">80% OFF</div>
+            <p>Garanta condições imperdíveis nas melhores soluções do mercado para impulsionar sua transformação digital.</p>
+            <a href="#contato" class="btn" id="modal-cta">Aproveitar Desconto</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-media">
+            <a href="https://facebook.com" target="_blank" class="fb" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" class="in" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="ln" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>&copy; 2026 Asta Tecnologia. Todos os direitos reservados.</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script>
+        // Script do Título Animado
+        const title = document.getElementById('animated-title');
+        const text = title.textContent;
+        title.innerHTML = '';
+
+        [...text].forEach((letter, index) => {
+            const span = document.createElement('span');
+            span.textContent = letter;
+            span.style.animationDelay = `${index * 0.08}s`;
+            title.appendChild(span);
+        });
+
+        // ========================================================
+        // Lógica do Slider Avançado (Transição + Pausa no Hover)
+        // ========================================================
+        const sliderContainer = document.getElementById('image-slider');
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        let sliderInterval;
+
+        function showNextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function startSlider() {
+            sliderInterval = setInterval(showNextSlide, 2000);
+        }
+
+        function stopSlider() {
+            clearInterval(sliderInterval);
+        }
+
+        startSlider();
+        sliderContainer.addEventListener('mouseenter', stopSlider);
+        sliderContainer.addEventListener('mouseleave', startSlider);
+
+        // ========================================================
+        // Lógica do Modal com Promoção
+        // ========================================================
+        const promoModal = document.getElementById('promo-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalCta = document.getElementById('modal-cta');
+
+        // Abre o modal automaticamente após 2 segundos (2000ms)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                promoModal.classList.add('show');
+            }, 2000);
+        });
+
+        // Fecha ao clicar no 'X'
+        closeModal.addEventListener('click', () => {
+            promoModal.classList.remove('show');
+        });
+
+        // Fecha ao clicar no botão de CTA (Chamada para ação)
+        modalCta.addEventListener('click', () => {
+            promoModal.classList.remove('show');
+        });
+
+        // Fecha se o usuário clicar no fundo escurecido (fora do conteúdo do modal)
+        promoModal.addEventListener('click', (e) => {
+            if (e.target === promoModal) {
+                promoModal.classList.remove('show');
+            }
+        });
+    </script>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+</body>
+</html>
